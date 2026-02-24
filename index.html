@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Riyu 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffffff,#f9fafc,#ffffff);
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    font-size:18px;
+    opacity:0.4;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* Floating cats */
+.cat{
+    position:absolute;
+    font-size:28px;
+    animation: catFloat 12s linear infinite;
+    opacity:0.9;
+}
+
+@keyframes catFloat{
+    from{transform:translateY(110vh) rotate(0deg);}
+    to{transform:translateY(-10vh) rotate(360deg);}
+}
+
+.container{
+    text-align:center;
+    padding:70px 60px;
+    background:white;
+    border-radius:30px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.08);
+    max-width:550px;
+    width:90%;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:2.5rem;
+    margin-bottom:15px;
+    color:#111;
+}
+
+.subtitle{
+    font-size:1.1rem;
+    color:#555;
+    margin-bottom:40px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    position:relative;
+}
+
+button{
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+#yes{
+    background:#000;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+    background:#333;
+}
+
+#no{
+    background:#f1f1f1;
+    color:#000;
+    position:absolute;
+    left:60%;
+}
+
+.fadeOut{
+    opacity:0;
+    transform:scale(0.7);
+    pointer-events:none;
+}
+
+.response{
+    margin-top:40px;
+    font-size:1.3rem;
+    color:#222;
+    display:none;
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Celebration sparkles */
+.sparkle{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Soft Piano -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b8c8e.mp3?filename=soft-piano-ambient-110397.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Oye bhonduuu Riyuuu 🩷</h1>
+    <div class="subtitle">Shaadi kroge 🫣? </div>
+
+    <div class="buttons">
+        <button id="yes">Yes 🫳</button>
+        <button id="no">No 🙊? (krke dikha) </button>
+    </div>
+
+    <div class="response" id="response">
+        Acha mtlb ab confirm krdia mai hi pareshan krunga tujhe 😝 <br>
+        Forever your lover Riyuuu💝...
+    </div>
+</div>
+
+<script>
+/* Floating hearts */
+for(let i=0;i<12;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="🤍";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(heart);
+}
+
+/* Floating cats */
+const cats=["🐱","😺","😻","🐾"];
+for(let i=0;i<10;i++){
+    let cat=document.createElement("div");
+    cat.classList.add("cat");
+    cat.innerHTML=cats[Math.floor(Math.random()*cats.length)];
+    cat.style.left=Math.random()*100+"vw";
+    cat.style.animationDuration=(Math.random()*6+6)+"s";
+    document.body.appendChild(cat);
+}
+
+/* Runaway No Button */
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",function(){
+    const x=Math.random()*(window.innerWidth-120);
+    const y=Math.random()*(window.innerHeight-60);
+    noBtn.style.position="fixed";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+/* Yes Click */
+const yesBtn=document.getElementById("yes");
+const response=document.getElementById("response");
+
+yesBtn.addEventListener("click",function(){
+
+    yesBtn.classList.add("fadeOut");
+    noBtn.classList.add("fadeOut");
+
+    setTimeout(()=>{
+        response.style.display="block";
+    },400);
+
+    for(let i=0;i<100;i++){
+        let sparkle=document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.style.left=Math.random()*100+"vw";
+        sparkle.style.backgroundColor=`hsl(${Math.random()*360},70%,70%)`;
+        sparkle.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(sparkle);
+    }
+});
+</script>
+
+</body>
+</html>
